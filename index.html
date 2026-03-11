@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bónus até 5.000 MT</title>
+
+    <!-- Facebook Pixel (COLOQUE SEU ID REAL AQUI) -->
+    <script>
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+
+        fbq('init', 'SEU_PIXEL_ID_AQUI'); 
+        fbq('track', 'PageView');
+    </script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+        .container {
+            max-width: 500px;
+            padding: 20px;
+        }
+        h1 {
+            color: #FFD700;
+            font-size: 28px;
+        }
+        p {
+            font-size: 16px;
+        }
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 25px;
+            background: #00FF00;
+            color: #000;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+
+    <script>
+        let seconds = 5;
+        const redirectURL = "https://media1.placard.co.mz/redirect.aspx?pid=5389&bid=1690";
+
+        function countdown() {
+            const el = document.getElementById("timer");
+            if (seconds > 0) {
+                el.innerText = seconds;
+                seconds--;
+                setTimeout(countdown, 1000);
+            } else {
+                if (typeof fbq !== 'undefined') {
+                    fbq('track', 'InitiateCheckout');
+                }
+                window.location.href = redirectURL;
+            }
+        }
+
+        window.onload = countdown;
+    </script>
+</head>
+
+<body>
+<div class="container">
+    <h1>RECEBA ATÉ 5.000 MT EM BÓNUS</h1>
+    <p>Crie a sua conta agora e garanta 25 apostas grátis com 100% de bónus no primeiro depósito.</p>
+    <p>Redirecionando em <strong><span id="timer">5</span></strong> segundos...</p>
+
+    <a class="btn" href="https://media1.placard.co.mz/redirect.aspx?pid=5389&bid=1690">
+        REGISTAR-SE AGORA
+    </a>
+</div>
+</body>
+</html>
